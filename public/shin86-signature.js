@@ -4,7 +4,7 @@
   class Signature extends HTMLElement {
     connectedCallback() {
       if (!this.shadowRoot) {
-        this.attachShadow({mode:'open'}).innerHTML = '<style>'+CSS+'</style><a href="https://shin86.dev/" aria-label="web design by shin86 — visit shin86.dev" title="web design by shin86">'+SVG.replace('<svg ', '<svg aria-hidden="true" focusable="false" ')+'</a><button type="button" aria-label="pause signature motion" aria-pressed="false">Ⅱ</button>';
+        this.attachShadow({mode:'open'}).innerHTML = '<style>'+CSS+'</style><a href="https://sanji3.dev/" aria-label="web design by sanji3 — visit sanji3.dev" title="web design by sanji3">'+SVG.replace('<svg ', '<svg aria-hidden="true" focusable="false" ')+'</a><button type="button" aria-label="pause signature motion" aria-pressed="false">Ⅱ</button>';
       }
       if (window.location.hostname === 'sketch.zarnab.dev') {
         const credit = this.shadowRoot.querySelector('a');
