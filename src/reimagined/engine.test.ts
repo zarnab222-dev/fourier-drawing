@@ -16,6 +16,47 @@ describe("resampleClosed", () => {
     ]);
     expect(samples.at(-1)).not.toEqual(samples[0]);
   });
+
+  it("handles empty, one-point, and zero-length curves", () => {
+    expect(resampleClosed([], 3)).toEqual([]);
+    expect(resampleClosed([{ x: 1, y: 2 }], 3)).toEqual([
+      { x: 1, y: 2 },
+      { x: 1, y: 2 },
+      { x: 1, y: 2 },
+    ]);
+    expect(resampleClosed([{ x: 1, y: 2 }, { x: 1, y: 2 }], 2)).toEqual([
+      { x: 1, y: 2 },
+      { x: 1, y: 2 },
+    ]);
+  });
+});
+
+describe("transform", () => {
+  it("keeps a constant point in the DC coefficient", () => {
+    const harmonics = transform(Array.from({ length: 8 }, () => ({ x: 2, y: -3 })));
+
+    expect(harmonics[0]).toMatchObject({ frequency: 0, re: 2, im: -3 });
+    expect(harmonics.slice(1).every((harmonic) => harmonic.amplitude < 1e-12)).toBe(true);
+  });
+
+  it("finds a signed rotation frequency", () => {
+    const count = 15;
+    const rotation = (turns: number) => transform(
+      Array.from({ length: count }, (_, index) => ({
+        x: Math.cos((2 * Math.PI * turns * index) / count),
+        y: Math.sin((2 * Math.PI * turns * index) / count),
+      })),
+    );
+
+    for (const turns of [3, -3]) {
+      const [center, strongest, ...rest] = rotation(turns);
+      expect(center.amplitude).toBeLessThan(1e-12);
+      expect(strongest.frequency).toBe(turns);
+      expect(strongest.re).toBeCloseTo(1, 12);
+      expect(strongest.im).toBeCloseTo(0, 12);
+      expect(rest.every((harmonic) => harmonic.amplitude < 1e-12)).toBe(true);
+    }
+  });
 });
 
 describe("transform and reconstruct", () => {

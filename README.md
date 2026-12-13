@@ -34,6 +34,6 @@ npm run lint
 - `src/reimagined/main.ts`: typed DOM controls and harmonic graphs.
 - `src/reimagined/style.css`: responsive visual design.
 
-The previous 3D domain and presentation modules remain in the repository, but the page entrypoint uses the 2D instrument. TypeScript interfaces describe points and state during checking; they disappear from the browser bundle. Canvas drawing and event listeners are runtime browser APIs.
+The previous 3D domain and presentation modules remain in the git history through `1dba60b`; the page entrypoint uses the 2D instrument. TypeScript interfaces describe points and state during checking; they disappear from the browser bundle. Canvas drawing and event listeners are runtime browser APIs.
 
 Reduced-motion preference starts the instrument paused. Touch and mouse drawing use pointer capture. On narrow screens the two canvas views stack vertically. The typefaces load from Google Fonts with local fallbacks.
